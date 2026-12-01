@@ -1,7 +1,7 @@
 # Analysis of a potential phishing email with validation
 
 **Language** \
-[Español](<./Análisis de posible correo de phishing con posible email validation.md>) | English
+ [Análisis de posible correo de phishing](<./Análisis de posible correo de phishing.md>) | English
 ## Summary
 The email landed in the **spam folder** of my personal Outlook account in mid-october of the present year.
 
