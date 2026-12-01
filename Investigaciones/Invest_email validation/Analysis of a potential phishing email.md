@@ -1,11 +1,11 @@
 # Analysis of a potential phishing email with validation
 
 **Language** \
-[Español](Análisis%20de%20posible%20correo%20de%20phishing%20con%20posible%20email%20validation) | English
+[Español](<./Análisis de posible correo de phishing con posible email validation.md>) | English
 ## Summary
 The email landed in the **spam folder** of my personal Outlook account in mid-october of the present year.
 
-![correo\_pixelado](./Images/correo_pixelado.png)
+![correo\_pixelado](<./Images/correo_pixelado.png>)
 
 At first sight, the greeting is a generic one: *Hello*, without any name. Next, the sender wants to share a *proposal* me without more details of it until I validate my email.
 
@@ -30,19 +30,19 @@ The most relevant headers in order are:
 
 Searching the obtainded email server in [VirusTotal](https://www.virustotal.com)
 
-![virustotal\_search](./Images/virustotal_search.png)
+![virustotal\_search](<./Images/virustotal_search.png>)
 
 In **VirusTotal** -> **0/92** security engines doesn't flag as malicious and the domain was registred 15 years ago.
 
 Searching through [AbuseIPDB](https://www.abuseipdb.com)
 
-![IP\_search](./Images/IP_search.png)
+![IP\_search](<./Images/IP_search.png>)
 
 - **ISP**: SIA RixHost
 - **Utilización**: Data center/Web hosting/transit
 - **Country**: Latvia
 
-![IP\_Reports](./Images/IP_Reports.png)
+![IP\_Reports](<./Images/IP_Reports.png>)
 
 Three of four reports tags the domain as `Hacking` and the four reports agrees that it's a `Web App Attack`. The Web hosting can be responsable of this reports.
 
@@ -50,9 +50,9 @@ Three of four reports tags the domain as `Hacking` and the four reports agrees t
 
 > In **AbuseIPDB** was reported four times. It cannot be determined if the domain is malicious.
 
-![whois\_domain](./Images/whois_domain.png)
+![whois\_domain](<./Images/whois_domain.png>)
 
-![whois-2\_domain](./Images/whois-2_domain.png)
+![whois-2\_domain](<./Images/whois-2_domain.png>)
 
 - **Registered on**: 2011-05-31
 - **Updated on**: 2026-08-12
@@ -68,13 +68,13 @@ $ grep 'Return-Path' Proposal.eml
 Return-Path: abruev.b@tashmeduni[.]uz
 ```
 
-![return-path\_domain](./Images/return-path_domain.png)
+![return-path\_domain](<./Images/return-path_domain.png>)
 
 - **Created on**: 2025-05-08
 - **Updated on**: 2026-01-20
 - **Location**: Tashkent, Uzbekistan
 
-![VirusTotal\_Return-Path](./Images/VirusTotal_Return-Path.png)
+![VirusTotal\_Return-Path](<./Images/VirusTotal_Return-Path.png>)
 
 In **VirusTotal** -> **0/92** security engines doesn't flag as malicious. Besides is flagged as belonging to an educational institution.
 
@@ -89,13 +89,13 @@ X-Sender-IP: 85[.]204[.]79[.]43
 
 Searching with **AbuseIPDB**:
 
-![Sender-IP](./Images/Sender-IP.png)
+![Sender-IP](<./Images/Sender-IP.png>)
 
 - **ISP**: SUVAN NET LLC
 - **Usage**: Data center/Web hosting
 - **Country**: Uzbekistan
 
-![Reports\_Sender-IP](./Images/Reports_Sender-IP.png)
+![Reports\_Sender-IP](<./Images/Reports_Sender-IP.png>)
 
 All the reports agrees that is an *Email spammer* only.
 
