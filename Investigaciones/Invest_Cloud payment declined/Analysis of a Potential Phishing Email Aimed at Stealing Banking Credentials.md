@@ -5,11 +5,11 @@
 ## Summary
 The email landed in the spam folder of my personal Outlook account in early november of this year. The sender has a generic name: **Cloud Support**, it doesn't mention any specific cloud storage service like Dropbox, Google Drive, etc.
 
-![bandeja de entrada](bandeja_entrada.png)
+![bandeja de entrada](./Images/bandeja_entrada.png)
 
 At first sight, the attached image in the email is a supposed chat explaining the status of the account. The chat window has a completely generic name like the sender: **Cloud Support**.
 
-![button\_message](button_message.png)
+![button\_message](./Images/button_message.png)
 
 At the bottom of the supposed chat with technical support, a clickable button appears that leads to a external website for 'update' the payment method.
 
@@ -32,7 +32,7 @@ The most relevant headers in order are:
 
 #### Searching for the email server in [VirusTotal](https://www.virustotal.com):
 
-![virustotal\_received](virustotal_received.png)
+![virustotal\_received](./Images/virustotal_received.png)
 
 In **VirusTotal**: **0/92** engines flags as malicious besides, at least one of them flags as supicious:
 
@@ -40,7 +40,7 @@ In **VirusTotal**: **0/92** engines flags as malicious besides, at least one of 
 
 #### Searching in [AbuseIPDB](https://www.abuseipdb.com)
 
-![IP_search](abuseipdb_header.png)
+![IP_search](./Images/abuseipdb_header.png)
 
 Data of interest:
 - **ISP**: Microsoft Corporation
@@ -49,9 +49,9 @@ Data of interest:
 
 The IP has recient activity and it has ten reports, four of them agrees in `Phishing` and `Spoofing` and all of them agree in the `Email Spam`:
 
-![reports](abuseIP_reports.png)
+![reports](./Images/abuseIP_reports.png)
 
-![reports-2](abuseIP_reports-2.png)
+![reports-2](./Images/abuseIP_reports-2.png)
 
 Searching the `Authentication-Results` header to verify the 'authenticity' of the email. SPF, DKIM and DMARC succesfuly pass (`pass`), but it doesn't mean the email is trustly. Since the `pass` condition, Exchange didn't suspect of them.
 
@@ -70,9 +70,9 @@ Searching the `Message-ID` header, it contains the identifier: `geopod-ismtpd-4-
 
 > It has ten reports on **AbuseIPDB**. Some of them has the *phishing* and *spoofing* tags, the investigation into the domain need to be performed
 
-![whois_domain](Investigaciones/Invest_Cloud%20payment%20declined/Images/whois_domain.png)
+![whois_domain](./Images/whois_domain.png)
 
-![whois\_domain-2](whois_domain-2.png)
+![whois\_domain-2](./Images/whois_domain-2.png)
 
 Data of interest:
 - **Registred on**: 2026-05-31
@@ -95,7 +95,7 @@ hxxp[://]nivellafinds[.]store/cl/33919_md/1007/11131474/2109/1051/6aeb1b9a691557
 
 ### Hybrid Analysis results
 
-![hybrid\_analysis-result](hybrid_analysis-result.png)
+![hybrid\_analysis-result](./Images/hybrid_analysis-result.png)
 
 - **Threat**: 75/100, confirmed as malicious
 - **AV detections**: 0/6
@@ -121,9 +121,9 @@ During the sandbox execution, the link did multiple DNS and HTTP/S queries to Go
 
 > In the full report, there are some screenshots related with this statement
 
-![dns\_requests](dns_requests.png)
+![dns\_requests](./Images/dns_requests.png)
 
-![HTTP\_traffic](HTTP_traffic.png)
+![HTTP\_traffic](./Images/HTTP_traffic.png)
 
 ## Conclusion
 After the header analysis, domain and execution of the malicious link, can be concluded:

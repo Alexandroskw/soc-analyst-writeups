@@ -1,6 +1,6 @@
 # Análisis de posible correo de phishing orientado al robo de credenciales bancarias
 
-**Idioma**
+**Idioma** \
 Español | [English](Analysis%20of%20a%20Potential%20Phishing%20Email%20Aimed%20at%20Stealing%20Banking%20Credentials.md)
 
 ## Resumen
