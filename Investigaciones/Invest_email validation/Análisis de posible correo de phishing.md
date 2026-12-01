@@ -1,5 +1,7 @@
 # Análisis de posible correo de phishing con posible email validation
 
+**Idioma** \
+Español | [English](Analysis%20of%20a%20potential%20phishing%20email%20with%20validation)
 ## Resumen
 El correo llegó a la bandeja de **Correo no deseado** a mi cuenta de Outlook a mediados de octubre del presente año.
 
@@ -25,13 +27,13 @@ Los `Received` más relevantes son, por orden:
 - `Received: from mail.tashmeduni.uz (85[.]204[.]79[.]43)`
 - `Received: IP-151-117.dataclub[.]info ([109[.]248[.]151[.]117])`
 
-Se busca el servidor email obtenido en [VirusTotal](https://www.virustotal.com):
+#### Se busca el servidor email obtenido en [VirusTotal](https://www.virustotal.com)
 
 ![virustotal\_search](./Images/virustotal_search.png)
 
 En **VirusTotal** -> **0/92** motores de seguridad no lo marcan como malicioso y el dominio fue registrado hace 15 años.
 
-Buscando a través de [AbuseIPDB](https://www.abuseipdb.com/)
+#### Buscando a través de [AbuseIPDB](https://www.abuseipdb.com/)
 
 ![IP\_search](./Images/IP_search.png)
 
@@ -73,7 +75,7 @@ Return-Path: abruev.b@tashmeduni[.]uz
 
 ![VirusTotal\_Return-Path](./Images/VirusTotal_Return-Path.png)
 
-En **VirusTotal** -> **0/92** motores de búsqueda no lo marcan como malicioso. Además está marcado como perteneciente a una institución educacional.
+En **VirusTotal** -> **0/92** motores de seguridad no lo marcan como malicioso. Además está marcado como perteneciente a una institución educacional.
 
 ### Buscando mediante la IP de origen
 
@@ -84,7 +86,7 @@ Received: from IP-151-117.dataclub[.]info ([109[.]248[.]151[.]117])
 X-Sender-IP: 85[.]204[.]79[.]43
 ```
 
-Se hace una búsqueda en **AbuseIPDB**:
+#### Se hace una búsqueda en AbuseIPDB
 
 ![Sender-IP](./Images/Sender-IP.png)
 
@@ -102,6 +104,6 @@ Tras el análisis de los encabezados, dominios e IPs, se puede concluir que solo
 - Saludo genérico y una solicitud de validación de (mi) email
 - Sin archivos o enlaces adjuntos en el correo
 - El emisor del correo (`tashmeduni[.]uz`) pertenece a una institución educativa, su IP ha sido marcada como emisora de spam
-- El hostname (`dataclub[.]`) y el host (SISA RixHost) es legítimo
+- El hostname (`dataclub[.]info`) y el host (SISA RixHost) es legítimo
 
 A pesar de no tener un indicativo de ser un correo de pishing, se recomienda tener precaución en un futuro con este dominio.
