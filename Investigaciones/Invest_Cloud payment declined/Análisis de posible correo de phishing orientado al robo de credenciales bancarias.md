@@ -1,12 +1,16 @@
 # Análisis de posible correo de phishing orientado al robo de credenciales bancarias
+
+**Idioma**
+Español | [English](Analysis%20of%20a%20Potential%20Phishing%20Email%20Aimed%20at%20Stealing%20Banking%20Credentials.md)
+
 ## Resumen
 El correo llegó a la bandeja de **Correo no deseado** en mi cuenta de Outlook a principios del mes de noviembre del presente año. El emisor del correo tiene un nombre genérico: **Cloud Support**, no hace mención al supuesto servicio de almacenamiento de la nube como Google Drive, Dropbox, etc.
 
-![bandeja de entrada](<./Images/bandeja_entrada.png>)
+![bandeja de entrada](./Images/bandeja_entrada.png)
 
 A primera vista el correo adjunta una imagen de un supuesto chat explicando la situación de la cuenta en la nube. La ventana del chat tiene un nombre completamente genérico: **Cloud Support**.
 
-![button\_message](<./Images/button_message.png>)
+![button\_message](./Images/button_message.png)
 
 Al llegar hasta el final del supuesto chat con soporte técnico, aparece un botón al que se le puede hacer clic que lleva a un sitio externo para 'actualizar' el método de pago.
 
@@ -31,15 +35,15 @@ Los encabezados más relevantes por orden son:
 
 #### Se busca el servidor email en [VirusTotal](https://www.virustotal.com):
 
-![virustotal\_received](<./Images/virustotal_received.png>)
+![virustotal\_received](./Images/virustotal_received.png)
 
 En **VirusTotal**: **0/92** motores lo marcan como malicioso sin embargo, hay que destacar que al menos un motor lo marca como sospechoso:
 
-![virustotal\_received\_suspicious](<./Images/virustotal_received_suspicious.png>)
+![virustotal\_received\_suspicious](virustotal_received_suspicious.png)
 
 #### Buscando a través de [AbuseIPDB](https://www.abuseipdb.com/check/20.110.181.37):
 
-![IP_search](<./Images/abuseipdb_header.png>)
+![IP_search](./Images/abuseipdb_header.png)
 
 Datos de interes:
 - **ISP**: Microsoft Corporation
@@ -49,9 +53,9 @@ Datos de interes:
 
 La IP tiene actividad reciente y contiene diez reportes, de los cuales cuatro coinciden que es `Phishing` y `Spoofing`, y todos coinciden que es un `Email Spam`:
 
-![reports](<./Images/abuseIP_reports.png>)
+![reports](./Images/abuseIP_reports.png)
 
-![reports-2](<./Images/abuseIP_reports-2.png>)
+![reports-2](abuseIP_reports-2.png)
 
 Se busca el header `Authentication-Results` para verificar la 'autenticidad' del correo. SPF, DKIM y DMARC pasaron con éxito (`pass`), sin embargo no significa que sea fiable. Debido a la condición de `pass`, Exchange no sospechó de ellos.
 
@@ -70,9 +74,9 @@ Al buscar el header `Message-ID`, contiene el identificador: `geopod-ismtpd-4-4`
 
 > En **AbuseIPDB** se ha reportado 10 veces. En algunos de los reportes se puesto la etiqueta de *phshing* y *spoofing*, se comienza a indagar sobre el dominio.
 
-![whois_domain](<./Images/whois_domain.png>)
+![whois_domain](./Images/whois_domain.png)
 
-![](<./Images/whois_domain-2.png>)
+![whois\_domain-2](./Images/whois_domain-2.png)
 
 Datos de interés:
 - **Año de registro**: 2026-05-31
@@ -95,7 +99,7 @@ hxxp[://]nivellafinds[.]store/cl/33919_md/1007/11131474/2109/1051/6aeb1b9a691557
 
 ### Resultados en Hybrid Analysis
 
-![](<./Images/hybrid_analysis-result.png>)
+![hybrid\_analysis-result](./Images/hybrid_analysis-result.png)
 
 - **Amenaza**: 75/100, se confirma como malicioso
 - **Detección de AV**: 0/6
@@ -120,9 +124,9 @@ Durante la ejecución del sandbox, el enlace hace múltiples peticiones DNS y HT
 
 > En el reporte completo aparecen capturas relacionadas con el comportamiento descrito anteriormente.
 
-![](<./Images/dns_requests.png>)
+![dns\_requests](./Images/dns_requests.png)
 
-![](<./Images/HTTP_traffic.png>)
+![HTTP\_traffic](./Images/HTTP_traffic.png)
 
 ## Conclusión
 Tras el análisis de los encabezados, dominio y la ejecución del enlace malicioso se puede concluir:
@@ -130,7 +134,7 @@ Tras el análisis de los encabezados, dominio y la ejecución del enlace malicio
 - El dominio `urbandfgora[.]shop` es de reciente creación, se le relaciona con reportes de abuso y se aloja en infraestructura de Azure.
 - El **spoofing** del correo suplanta los servicios de **SendGrid** para pasar las pruebas de autenticación y pasar por legítimo.
 - Con base en el punto anterior, el atacante controla el dominio `urbandfgora[.]shop`, aunque SPF, DKIM y DMARC pasaron no invalida la naturaleza maliciosa del correo.
-- El enlace redirige a un enlace de reciente creación (`nivellafinds[.]shop`) y **Hybrid Analysis** ha marcado como maliciosos (75/100).
+- El enlace redirige a un sitio de reciente creación (`nivellafinds[.]shop`) y **Hybrid Analysis** ha marcado como maliciosos (75/100).
 - El comportamiento de la red propone un posible robo de credenciales (o datos de pago), aunque en la prueba no se observó una captura de este proceso.
 
 ### Evidencias relevantes
@@ -141,7 +145,7 @@ Tras el análisis de los encabezados, dominio y la ejecución del enlace malicio
 - El IOC con el **ATT&CK ID T1204** es el indicador con mas peso ya que el atacante intenta(rá) que el usuario introduzca sus claves de acceso engañandolo con un enlace genuino.
 
 ## Lecciones Aprendidas
-- La autenticación de un correo no es garantía de legitimidad (SPF, DKIM y DMARC en pass). Un atacante puede configurar su infraestructura para hacer pasar estos filtros.
+- La autenticación de un correo no es garantía de legitimidad. Un atacante puede configurar su infraestructura para hacer pasar estos filtros (SPF, DKIM y DMARC en `pass`).
 - Los dominios mas nuevos son un indicativo de alto valor. Sumando los reportes de abuso se puede determinar si el dominio es malicioso o cuanto menos de importancia.
 - Las tácticas ATT&CK son una gran ayuda para entender cómo el adversario quiere realizar su ataque.
 - Es relativamente fácil para un atacante comprar un dominio y utilizarlo con fines maliciosos.
