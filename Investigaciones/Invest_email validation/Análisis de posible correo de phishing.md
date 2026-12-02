@@ -1,7 +1,7 @@
 # Análisis de posible correo de phishing con posible email validation
 
 **Idioma** \
-Español | [Analysis of a potential phishing email](<./Analysis of a potential phishing email.md>)
+Español | [English](<./Analysis of a potential phishing email.md>)
 ## Resumen
 El correo llegó a la bandeja de **Correo no deseado** a mi cuenta de Outlook a mediados de octubre del presente año.
 

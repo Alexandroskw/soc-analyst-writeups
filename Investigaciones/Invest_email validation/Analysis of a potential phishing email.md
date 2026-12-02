@@ -1,7 +1,7 @@
 # Analysis of a potential phishing email with validation
 
 **Language** \
- [Análisis de posible correo de phishing](<./Análisis de posible correo de phishing.md>) | English
+ [Español](<./Análisis de posible correo de phishing.md>) | English
 ## Summary
 The email landed in the **spam folder** of my personal Outlook account in mid-october of the present year.
 
@@ -34,7 +34,7 @@ Searching the obtainded email server in [VirusTotal](https://www.virustotal.com)
 
 In **VirusTotal** -> **0/92** security engines doesn't flag as malicious and the domain was registred 15 years ago.
 
-Searching through [AbuseIPDB](https://www.abuseipdb.com)
+#### Searching through [AbuseIPDB](https://www.abuseipdb.com)
 
 ![IP\_search](<./Images/IP_search.png>)
 
@@ -87,7 +87,7 @@ Received: from IP-151-117.dataclub[.]info ([109[.]248[.]151[.]117])
 X-Sender-IP: 85[.]204[.]79[.]43
 ```
 
-Searching with **AbuseIPDB**:
+#### Searching with **AbuseIPDB**:
 
 ![Sender-IP](<./Images/Sender-IP.png>)
 
