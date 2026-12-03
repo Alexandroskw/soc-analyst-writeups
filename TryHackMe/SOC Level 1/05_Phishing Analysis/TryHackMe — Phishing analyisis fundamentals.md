@@ -57,4 +57,4 @@ Cuando se revisa un email por su código fuente salen a la vista elementos que a
 - Existen diversos tipos de phishing, unos más especializados que otros pero con la finalidad de engañar al receptor del mensaje
 
 ## Referencias
-[Investigación de posible correo de phishing](<../../../Investigaciones/Invest_email validation/Investigación de posible correo de phishing.md>)
+[Análisis de posible correo de phishing](<../../../Investigaciones/Invest_email validation/Análisis de posible correo de phishing.md>)

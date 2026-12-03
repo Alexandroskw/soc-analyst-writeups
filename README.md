@@ -1,5 +1,5 @@
 # Cybersecurity Analyst Portfolio
-En este repositorio se subirán writeups, notas de salas y laboratorios de **TryHackMe** (entre otras plataformas que se agregarán posteriormente). Se enfoca en el desarrollo de habilidades prácticas y técnicas para el Blue Team.
+En este repositorio se subirán writeups, notas de salas y laboratorios de **TryHackMe** (entre otras plataformas que se agregarán posteriormente). Se enfoca en el desarrollo de habilidades prácticas y técnicas enfocadas sobre todo en Blue Team.
 
 ## Objetivo
 El objetivo de este repositorio es documentar el análisis, investigación, respuesta a incidentes de los laboratorios de plataformas como **TryHackMe** o **LetsDefend**, así como de los proyectos propios en desarrollo.
