@@ -14,7 +14,7 @@ El acceso inicial (Initial Access) se refiere a cuando un actor malicioso logra 
 #### Exposed services
 
 > [!WARNING]
-> Entre más servicios estén expuestos, por ejemplo RDP, SMTP, HTTP/S, más amplia es la [superficie de ataque](<../07_Network Security Monitoring/TryHackMe — Network Discovery Detection.md>) de los actores maliciosos buscando cualquier oportunidad para obtener un Acceso Inicial.
+> Entre más servicios estén expuestos, por ejemplo RDP, SMTP, HTTP/S, más amplia es la [superficie de ataque](TryHackMe%20—%20Network%20Discovery%20Detection.md) de los actores maliciosos buscando cualquier oportunidad para obtener un Acceso Inicial.
 
 > Técnicas **MITRE** relacionadas
 > - [External Remote Services — T1133](https://attack.mitre.org/techniques/T1133/)
@@ -62,4 +62,37 @@ En el caso más simple puede ser directamente un `.exe` adjunto en el correo de 
 **Respuesta: `rjj.store`**
 
 > El archivo está intentando establecer conexión, buscar una petición DNS. El Sysmon ID **22** registra las peticiones DNS.
+
+### Initial access via USB
+Los accesos iniciales a través de una USB infectada se pueden saltar el firewall como algunos phishing e inician una cadena de ataque expandiéndose sin la intervención del usuario. La detección de acceso inicial a través de USB es similar ya que ambos métodos confían en que el usuario ejecutará el binario malicioso a través del explorador de archivos (explorer.exe).
+
+---
+
+*Pregunta 1: Which USB file was launched by the user?* \
+**Respuesta: `E:\Open Sandisk 4GB USB.exe`**
+
+> Buscar por el Sysmon ID 11 o 13. El ID 11 corresponde a la creación de un nuevo archivo en la USB. El ID 13 corresponde a la modificación del registro. Se ha modificado una llave en el registro una vez que se ha introducido la USB en el puerto.
+
+*Pregunta 2: Which suspicious file did the malware drop to the disk?* \
+**Respuesta: `C:\Users\Public\Documents\winupdate.exe`**
+
+> Una vez introducida la USB, se copia dentro del sistema. Buscar por el Sysmon ID 11 (`FileCreate`), ya que se ha creado un nuevo archivo. Utilizar el ProcessId para tener una referencia.
+
+*Pregunta 3: To which other USB did the malware propagate?* \
+**Respuesta: `F:`**
+
+> Ya creada la llave del registro, se comienza a propagar a otros dispositivos USB.
+
 ## Lecciones aprendidas
+- El acceso inicial es el punto de apoyo de los atacantes
+- El principal punto de entrada a un sistema es por el descuido de los usuarios que abren archivos desconocidos
+- Gracias a la IA, el phishing ha incrementado y se ha mantenido desde la aparición de ChatGPT desde 2022
+- Con el auge de la IA es mas fácil la creación de correos de naturaleza maliciosa
+- Si bien los usuarios tienen precaución de no ejecutar archivos con la extensión `.exe`, no es la única extensión peligrosa en Windows. Existen muchos tipos de extensiones que pueden afectar al sistema
+- Aunque exista la nube, las USB siguen siendo un vector de ataque muy importante a la fecha
+- Debido a que los usuarios pueden traer consigo malware, los actores maliciosos se pueden saltar las reglas del firewall y empezar su cadena de ataque
+- Las USB son el segundo punto de acceso inicial más común después del phishing
+- Sysmon es de gran utilidad en la detección de amenazas en Windows, ya que registra más eventos que el visor de eventos tradicional de Windows
+
+### Referencias
+[TryHackMe — Windows Logging for SOC](TryHackMe%20—%20Windows%20Logging%20for%20SOC.md)
