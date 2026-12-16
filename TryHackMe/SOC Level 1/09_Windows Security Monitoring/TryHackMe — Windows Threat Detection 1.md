@@ -30,4 +30,36 @@ Ya que Windows es el Sistema Operativo más popular, es más usual que los actor
 > [!IMPORTANT]
 > Los analistas SOC deben saber que los actores maliciosos usarán cualquier oportunidad para hacer una brecha en el objetivo.
 
+### Initial access via phishing
+De acuerdo con el reporte de **HoxHunt Phishing Trends Report** de 2025, ha incrementado 41 veces más desde el lanzamiento de ChatGPT en 2022. Y su tasa de éxito sigue siendo elevada, lo que significa que los usuarios siguen cayendo en esta trampa.
+
+#### Binarios adjuntos
+Windows tiene varias extensiones ejecutables, usualmente los usuarios tienen cuidado de abrir archivos con extensión `.exe` sin embargo no la tienen con archivos `.com`, `.scr` o `.dll`. Y por defecto, Windows oculta la extensión del archivo por defecto, ayudando a que los actores maliciosos abusen de ello cambiando la extensión e icono (por ejemplo: `ticket.pdf.exe` o `cute_kitty.mp4.dll`).
+
+#### `lnk` adjuntos
+Algunos actores maliciosos prefieren adjuntar scripts PowerShell, Visual Basic o BAT para eludir las detecciones del Antivirus, escondiendo estos scripts detrás de atajos `lnk` (los íconos del escritorio). En el campo **Target** del `lnk` se puede incluir cualquier comando y cambiar el ícono también.
+
+#### Detectar descargas maliciosas
+En el caso más simple puede ser directamente un `.exe` adjunto en el correo de phishing, pero por lo general se verán archivos con la extensión `.zip` o `.rar`; en estos casos, **Sysmon** es de gran ayuda ya que registrará cada etapa del ataque.
+
+---
+*Pregunta 1: Which file did the user download via the web browser?* \
+**Respuesta: `C:\Users\Administrator\Downloads\top-cats.zip`**
+
+> Identificar el archivo creado por el Sysmon ID **15**, creación de un archivo (`FileCreateStreamHash`)
+
+*Pregunta 2: In which folder did the user unarchive the suspicious file?* \
+**Respuesta: `C:\Users\Administrator\Pictures`**
+
+> El usuario extrajo el archivo, por lo tanto se creó un nuevo archivo. Identificar por el Sysmon ID **15**
+
+*Pregunta 3: What is the process ID of the launched phishing malware?* \
+**Respuesta: 5484**
+
+> Se ha creado un nuevo proceso ya que el usuario ha 'ejecutado' la imagen, buscar por el Sysmon ID **1**. El archivo `best-cat.jpg` no es una imagen.
+
+*Pregunta 4: Finally, which malicious domain did the malware try to connect to?* \
+**Respuesta: `rjj.store`**
+
+> El archivo está intentando establecer conexión, buscar una petición DNS. El Sysmon ID **22** registra las peticiones DNS.
 ## Lecciones aprendidas
