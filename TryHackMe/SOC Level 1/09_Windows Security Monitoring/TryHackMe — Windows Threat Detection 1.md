@@ -83,6 +83,11 @@ Los accesos iniciales a través de una USB infectada se pueden saltar el firewal
 
 > Ya creada la llave del registro, se comienza a propagar a otros dispositivos USB.
 
+### Initial access via RDP
+
+> [!CAUTION]
+> Un ataque de fuerza bruta a RDP es tan común que en el momento que se deja expuesto sin un firewall, las botnets al rededor del mundo intentarán un ataque de fuerza bruta.
+
 ## Lecciones aprendidas
 - El acceso inicial es el punto de apoyo de los atacantes
 - El principal punto de entrada a un sistema es por el descuido de los usuarios que abren archivos desconocidos
