@@ -39,14 +39,14 @@ Mientras los datos se vuelven inteligencia:
 > [!TIP]
 > Memorizar las herramientas es menos importante que reconocer qué tipo de indicador proporciona la alerta y saber donde observar
 
-| Indicador        | Ejemplo                              | Recursos                                                                                       | Ejemplos de IoA o TTP asociados                                           |
-| ---------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| IPv4/6           | `45.155.205.3`                       | - WHOIS (ASN, año de alojación)<br>- VirusTotal (Relaciones, escaneo con Shodan)               | IoA: repetidas fallas de SSH<br>TTP: `T1110.003`                          |
-| Dominio /FQDN    | `sitio-malicioso[.]net`              | - WHOIS (año), RiskIQ o SecurityTrails<br>- urlscan.io                                         | IoA: oleada de consultas DNS a un dominio de un día de antiguedad         |
-| URL              | `hxxp://sitio-malicioso[.]net/login` | - Reputación de URLhaus o AbuseIPD<br>- Comportamiento en urlscan.io<br>- Ejecución en Any.run | IoA: Solicitud `POST` desde el navegador a `/gateway.php` con una payload |
-| Hash del archivo | `daff89qhhkaya...`                   | - Puntuación en VirusTotal o Hybrid-Analysis                                                   | TTP: `T1055` Process injection into `regsvr32.exe`                        |
-| E-mail           | `biling@fake-email.com`              | - Análisis de los headers con MXToolBox                                                        | IoA: Fallo del SPF y registro reciente del dominio                        |
-| Artefacto local  | `HKCU\Software\Run\updater.exe`      | - Reglas de sigma<br>- Consulta sobre la prealencia del EDR                                    | TTP: `T1060.001` Registry Run Keys                                        |
+| Indicador        | Recursos                                                                                       | Ejemplo                              | Ejemplos de IoA o TTP asociados                                           |
+| ---------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------- |
+| IPv4/6           | - WHOIS (ASN, año de alojación)<br>- VirusTotal (Relaciones, escaneo con Shodan)               | `45.155.205.3`                       | IoA: repetidas fallas de SSH<br>TTP: `T1110.003`                          |
+| Dominio /FQDN    | - WHOIS (año), RiskIQ o SecurityTrails<br>- urlscan.io                                         | `sitio-malicioso[.]net`              | IoA: oleada de consultas DNS a un dominio de un día de antiguedad         |
+| URL              | - Reputación de URLhaus o AbuseIPD<br>- Comportamiento en urlscan.io<br>- Ejecución en Any.run | `hxxp://sitio-malicioso[.]net/login` | IoA: Solicitud `POST` desde el navegador a `/gateway.php` con una payload |
+| Hash del archivo | - Puntuación en VirusTotal o Hybrid-Analysis                                                   | `daff89qhhkaya...`                   | TTP: `T1055` Process injection into `regsvr32.exe`                        |
+| E-mail           | - Análisis de los headers con MXToolBox                                                        | `biling@fake-email.com`              | IoA: Fallo del SPF y registro reciente del dominio                        |
+| Artefacto local  | - Reglas de sigma<br>- Consulta sobre la prealencia del EDR                                    | `HKCU\Software\Run\updater.exe`      | TTP: `T1060.001` Registry Run Keys                                        |
 
 > Mantener una carpeta de favoritos en el navegador o un panel de inicio en el SIEM que abra las búsquedas favoritas con el indicador resaltado ya prellenado
 
@@ -157,5 +157,38 @@ El procesar la inteligencia de amenazas puede involucrar la ejecución de script
 > Las métricas y los informes del firewall y del EDR, muestran el avance en el establecimiento de un flujo de trabajo eficaz de inteligencia sobre amenazas
 
 ### CTI standars & frameworks
+#### [MITRE ATT&CK](https://attack.mitre.org/versions/v12/matrices/enterprise/)
+Provee una etiqueta a cada técnica (Por ejemplo `T1059.001` *PowerShell*). Da el contexto necesario a proveedores, compañeros de equipo y auditores sobre los comportamientos hostiles
+
+> [!TIP]
+> [MITRE D3FEND](https://d3fend.mitre.org/) \
+> Lo opuesto al ataque. Cataloga cómo es que los defensores responden. Cada entrado corresponde a tácticas defensivas
+
+#### Cyber Kill Chain
+Fue desarrollada por Lockheed-Martin. Desglosa las acciones de un adversario en pasos.
+
+> [!TIP]
+> Para más detalles sobre Cyber Kill Chain, revisar [aquí](<../04_Cyber defence frameworks/TryHackMe — Cyber kill chain.md>)
+
+#### CVE, CVSS y NVD
+- **CVE (Common Vulnerabilities and Exposures)**: Provee un catálogo de vulnerabilidades descubiertas
+- **CVSS (Common Vunlerability Scoring System)**: Una escala de severidad de 0 a 10 con modificadores temporales y ambientales para las vulnerabilidades
+- **NVD (National Vulnerability Database)**: El repositorio canónico que enlaza los números CVE con las puntuaciones CVSS, exploits y productos afectados
+
+#### Sharing and processing intel
+Cuando una organización publica indicadores frescos, cada par que revisa y valida fortalece la defensa colectiva y contribuye a su mejora.
 
 ## Lecciones aprendidas
+- El CTI es la primera línea de defensa, ya que obtiene la información de las amenazas
+- Con base en la información recabada, el analista puede tomar una decisión sobre qué alerta merece ser la prioritaria
+- El CTI debe ser consiente contra quien está actuando, si ya había habido otro comportamiento parecido y el qué debe de hacer la empresa
+- Los datos en crudo no se pueden utilizar directamente, deben ser estandarizados y normalizados para su debido análisis
+- Los indicadores de compromiso (IoC) son la evidencia de cómo el adversario irrumpió en la red
+- Los indicadores de ataque (IoA) son la evidencia del comportamiento del adversario
+- El memorizar una herramienta no es fundamental (y es irrelevante hasta cierto nivel), se debe reconocer el indicador de la alerta para saber donde observar
+- Un buen CTI introduce fuentes confiables gradualmente para posteriormente ser la plataforma primaria de consulta de un analista
+- El analista puede utilizar herramientas externas para obtener la información necesaria, por ejemplo Hybrid-Analysis o Any.Run
+- Un analista debe de conocer de donde se originó cada indicador, por ejemplo si se originó de la telemetría interna o de algún otro servicio
+- El TLP es un protocolo para saber cómo (y con quien) compartir la información de amenazas
+- El CTI tiene un ciclo de vida de 6 etapas. En cada una se llega a una transformación de los datos obtenidos para, al final, clasificar los incidentes de seguridad
+- Existen frameworks que ayudan a estandarizar y "hablar" el mismo idioma, por ejemplo MITRE ATT&CK, que proporciona una etiqueta a cada comportamiento hostil
