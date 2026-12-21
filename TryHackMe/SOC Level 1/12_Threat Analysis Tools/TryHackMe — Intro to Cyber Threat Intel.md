@@ -71,4 +71,91 @@ Un analista debe de conocer y notar de donde se originó un indicador. Hay 4 fue
 - **Operational Intel**: Detalles específicos de la campaña sobre los motivos y el intento de realizar un ataque.
 - **Technical Intel**: Indicadores atómicos y artefactos como IPs, hashes relacionados a un ataque.
 
+### CTI lifecycle
+
+> [!NOTE]
+> El CTI sigue un ciclo de vida de 6 fases que transforma los datos sin procesar en información contextualizada y orientada a la acción. Su objetivo es clasificar los incidentes de seguridad
+
+##### Traffic Light Protocol (TLP)
+Es un esquema de colores desarrollado por FIRST.org. Es una guía de cómo es que la inteligencia debe ser compartida.
+
+| Etiqueta | Límite compartido                                                                                | Comportamiento típico de un L1                                                                  |
+| -------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| CLEAR    | No hay resticción                                                                                | Publicar en la wiki interna o en la plataforma                                                  |
+| GREEN    | Compartir con la comunidad interna pero no pública                                               | Subir a MISP/Slack restringida a compañeros SOC                                                 |
+| AMBER    | A toda la organización, compartir externamente únicamente con los clientes que necesiten saberlo | Mantener dentro de la plataforma de CTI de la organización, referencialo, no copiar, en tickets |
+| RED      | Solo a destinatarios asignados                                                                   | Almacenarlo en una nota cifrada: no publicar en el sistema de tickets sin autorización previa   |
+> [!IMPORTANT]
+> Mientras se investiga, el L1 debe asegurarse que la etiqueta TLP de un IoC viaje con el indicador dentro de cualquier plataforma o nota de triaje (solo si se da la etiqueta).
+
+> [!CAUTION]
+> Violar la etiqueta puede llevar a una brecha en las obligaciones contractuales y erosionar la fiabilidad con los patrones de inteligencia.
+
+Los analistas se pueden encontrar inteligencia en diferentes formatos y protocolos. Es su responsabilidad compartir y actualizar a otros analistas sobre nuevos hallazgos acerca de técnicas de ataque.
+
+> [!NOTE]
+> El formato más habitual de encontrar inteligencia de amenazas es en el formato **STIX** (Structured Threat Information Expression). Este esquema fue desarrollado para describir y especificar indicadores de amenaza, relaciones y contexto en formato máquina.
+
+#### Paso 1: Dirección — Definir la misión
+Reunión de planificación con el líder de CTI y el administrador de la base de datos:
+1. **Activo primario**: la base de datos de producción de PostreSQL
+2. **Riesgos del negocio**: multas por violaciones de datos y pérdida de confianza de los clientes
+3. **Controles disponibles**: el NGFW es capaz de bloquear direcciones IP y dominios (El EDR puede poner en cuarentena archivos con base en su hash)
+4. **Objetivo inicial del CTI**: usar indicadores de la fuente de amenazas:
+	1. Bloquear o alertar de direcciones IP sospechosas al firewall
+	2. Detectar hashes de archivos maliciosos en la capa del EDR
+
+**Formulando las preguntas**:
+- *¿Qué IPs externas y dominios están siendo usados actualmente para explotar los servicios de PostgreSQL o filtrar los registros de la base de datos?*
+- *¿Qué familias de malware apuntan a los drivers o credenciales de PostgreSQL y cuáles son sus archivos de hash?*
+
+#### Paso 2: Recolección — Recolección de materia prima
+
+| Fuente                                                                     | Fundamento                                     | Ejemplo                                                                        |
+| -------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------ |
+| **Fuente comercial** (proveedor del NGFW)                                  | Mismos modelos de firewall, alta confiabilidad | 37 IPv4 marcadas como filtradores de bases de datos C2 en las últimas 24 horas |
+| **Open-Source** (AbuseIPDB filtrado por etiqueta *PostgreSQL-brute-force*) | Rápido, actualizaciones por la comunidad       | 15 IPs, 4 dominios                                                             |
+| **MISP** (Interno a la compañía)                                           | Histórico de los incidentes                    | 2 hashes SHA-256 de robadores de credenciales de PgSQL                         |
+| **Reportes de amenazas del proveedor**                                     | Perspectiva estratégica en los IoC claves      | Un nuevo hash de malware, 3 dominios de C2                                     |
+#### Paso 3: Procesado — Normalización y correlación de datos
+La normalización se asegura de que los datos sobre amenazas de varias fuentes se estandarice en un formato único para un análisis consistente. \
+La correlación involucra la identificación de conexiones y enlaces entre los datos de diferentes fuentes y amenazas (también ayuda a identificar contradicciones).
+
+El procesar la inteligencia de amenazas puede involucrar la ejecución de scripts en Python ya programados para:
+1. Normalizar la sintaxis de los indicadores, como comprimir las IPv6, escribir los dominios en minúscula o eliminar las máscaras de subred
+2. Correlación y elimina los duplicados comparando la tabla de indicadores dentro de la plataforma
+3. Etiqueta cada entrada con su fuente, fecha y la etiqueta TLP
+4. Convierte el conjunto final de inteligencia en dos archivos de acción:
+	1. `firewall_blocklist.csv`. Reglas para el firewall que cubre el indicador, acción y comentarios
+	2. `edr_hash_rules.yar`. Regla YARA para el EDR para bloquear por el hash
+
+> [!IMPORTANT]
+> La etiqueta TLP más estricta prevalece, el registro combinado hereda la etiqueta con más peso (por ejemplo `TLP: AMBER`)
+
+#### Paso 4: Análisis — Volver la información en un juicio
+
+> [!NOTE]
+> Bloquear cada indicador o artefacto sospechoso de ser malicioso puede crear una sala de falsos positivos. Se podría requerir evaluar la relevancia y empatar entre la inteligencia obtenida y el estado actual de la investigación.
+
+**Respondiendo preguntas de la fase 1**:
+- *Indicadores del Firewall*: \
+  *Verificación cruzada*: Una consulta de Splunk sobre los últimos 30 días muestra que una de las IPs del firewall intentó pero fracasó en abrir el puerto TCP 5432 contra la subred de producción. Se valida la aplicación del indicador
+- *Indicadores de Hash*: \
+  *Búsqueda reversa*: OpenCTI enlaza el nuevo hash a la familia de malware *PgSteal*. Las pruebas en Any.run demuestran un robo de credenciales. El hash es marcado como alta prioridad y la relevancia se confirma
+
+#### Paso 5: Difusión —  Llevar la información a los consumidores adecuados
+
+| Información         | Formato                                                                  | Por qué lo necesita                                                                     |
+| ------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Equipo del firewall | CSV + cambio de ticket                                                   | Establecen las reglas de bloqueo. Se documenta el riesgo y el indicador TLP             |
+| Equipo de Endpoint  | Reglas YARA puestas en la consola del EDR                                | Carga las reglas en las políticas                                                       |
+| Plataforma CTI      | Objetos de indicación con etiquetas completas                            | Mantiene el historial de artefactos, soporta futuras correlaciones y se apoya en el TLP |
+| Administración      | Resumen de 200 palabras en el boletín semanal sobre riesgos cibernéticos | El reporte muestra la devolución de la inversión del proceso                            |
+
+#### Paso 6: Retroalimentación — Ajuste y refinación del ciclo
+
+> Las métricas y los informes del firewall y del EDR, muestran el avance en el establecimiento de un flujo de trabajo eficaz de inteligencia sobre amenazas
+
+### CTI standars & frameworks
+
 ## Lecciones aprendidas
